@@ -75,7 +75,7 @@ tasks.withType(JavaCompile).configureEach {
     options.errorprone {
         disableWarningsInGeneratedCode = true
         check("NullAway", CheckSeverity.WARN)
-        option("NullAway:AnnotatedPackages", "com.elleined.pos_api")
+        option("NullAway:AnnotatedPackages", "com.elleined.pointofsaleapi")
         option("NullAway:JSpecifyMode", "true")
     }
     if (name.toLowerCase().contains("test")) {

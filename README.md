@@ -37,7 +37,7 @@ A REST API for small-business Point of Sale (POS) operations built with Java 25 
 | `SPRING_OPENAPI_ENABLED` | `true` | `false` | Enables/disables OpenAPI & Swagger UI |
 | `MYSQL_HOST` | `localhost` | `mysql_server` | MySQL hostname |
 | `MYSQL_PORT` | `3306` | `3306` | MySQL port |
-| `MYSQL_DATABASE` | `pos_api` | `pos_api` | MySQL database name |
+| `MYSQL_DATABASE` | `point_of_sale_api` | `point_of_sale_api` | MySQL database name |
 | `MYSQL_USER` | `root` | `your_db_user` | MySQL username |
 | `MYSQL_PASSWORD` | `password` | `your_db_password` | MySQL password |
 | `EXPIRATION` | `86400000` | `86400000` | JWT expiration (ms) |
