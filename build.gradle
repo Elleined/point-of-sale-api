@@ -1,0 +1,99 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'net.ltgt.errorprone' version '4.4.0'
+}
+
+group = 'com.elleined'
+version = '0.0.1-SNAPSHOT'
+description = 'Point of Sale (POS) API for small businesses'
+
+ext {
+    lombokVersion = '1.18.48'
+    mapstructVersion = '1.5.5.Final'
+    lombokMapstructBindingVersion = '0.2.0'
+    dataFakerVersion = '2.2.2'
+    itextCoreVersion = '8.0.5'
+    html2pdfVersion = '5.0.5'
+    jwtVersion = '0.12.6'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    implementation "net.datafaker:datafaker:${dataFakerVersion}"
+    implementation "org.mapstruct:mapstruct:${mapstructVersion}"
+    implementation "com.itextpdf:itext-core:${itextCoreVersion}"
+    implementation "com.itextpdf:html2pdf:${html2pdfVersion}"
+    implementation "io.jsonwebtoken:jjwt-api:${jwtVersion}"
+    runtimeOnly "io.jsonwebtoken:jjwt-impl:${jwtVersion}"
+    runtimeOnly "io.jsonwebtoken:jjwt-jackson:${jwtVersion}"
+
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok-mapstruct-binding:${lombokMapstructBindingVersion}"
+    annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+
+    errorprone "com.uber.nullaway:nullaway:0.14.4"
+    errorprone "com.google.errorprone:error_prone_core:2.54.0"
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+import net.ltgt.gradle.errorprone.CheckSeverity
+
+tasks.withType(JavaCompile).configureEach {
+    options.errorprone {
+        disableWarningsInGeneratedCode = true
+        check("NullAway", CheckSeverity.WARN)
+        option("NullAway:AnnotatedPackages", "com.elleined.pos_api")
+        option("NullAway:JSpecifyMode", "true")
+    }
+    if (name.toLowerCase().contains("test")) {
+        options.errorprone {
+            disable("NullAway")
+        }
+    }
+}
+
+tasks.named('bootJar') {
+    archiveFileName = "${project.name}.jar"
+}
+
+tasks.named('jar') {
+    enabled = false
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    failOnNoDiscoveredTests = false
+}

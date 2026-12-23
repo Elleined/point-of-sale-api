@@ -1,0 +1,75 @@
+services:
+  point-of-sale-api:
+    image: elleined/point-of-sale-api:${IMAGE_TAG:-latest}
+    container_name: ${CONTAINER_NAME:-point-of-sale-api}
+    restart: unless-stopped
+    user: "${UID:-1000}:${GID:-1000}"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      - TZ=${TZ:-Asia/Manila}
+      - JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=75.0
+      - PORT=${PORT:?PORT is required}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:?ALLOWED_ORIGINS is required}
+      - SPRING_OPENAPI_ENABLED=${SPRING_OPENAPI_ENABLED:-false}
+      - MYSQL_HOST=${MYSQL_HOST:?MYSQL_HOST is required}
+      - MYSQL_PORT=${MYSQL_PORT:-3306}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:?MYSQL_DATABASE is required}
+      - MYSQL_USER=${MYSQL_USER:?MYSQL_USER is required}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+      - EXPIRATION=${EXPIRATION:?EXPIRATION is required}
+      - REFRESH_TOKEN_EXPIRATION=${REFRESH_TOKEN_EXPIRATION:?REFRESH_TOKEN_EXPIRATION is required}
+    ports:
+      - "${PORT}:${PORT}"
+    networks:
+      - app-network
+    depends_on:
+      mysql_server:
+        condition: service_healthy
+    tmpfs:
+      - /tmp:size=64m
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: [ "CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:${PORT}/api/v1/point-of-sale-api/actuator/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  mysql_server:
+    image: mysql:8.0.32
+    container_name: mysql_server
+    restart: unless-stopped
+    environment:
+      - MYSQL_DATABASE=${MYSQL_DATABASE:?MYSQL_DATABASE is required}
+      - MYSQL_USER=${MYSQL_USER:?MYSQL_USER is required}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root --password=$$MYSQL_ROOT_PASSWORD"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 60s
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    name: ${NETWORK_NAME:-prod-point-of-sale-api-network}
+    external: false
