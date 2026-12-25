@@ -5,6 +5,7 @@ import com.elleined.pointofsaleapi.exception.POSException;
 import com.elleined.pointofsaleapi.exception.order.OrderException;
 import com.elleined.pointofsaleapi.exception.product.ProductException;
 import com.elleined.pointofsaleapi.exception.resource.ResourceException;
+import com.elleined.pointofsaleapi.exception.resource.ResourceNotOwnedException;
 import com.elleined.pointofsaleapi.exception.user.UserException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +18,12 @@ import java.util.List;
 
 @ControllerAdvice
 public class ExceptionController {
+
+    @ExceptionHandler(ResourceNotOwnedException.class)
+    public ResponseEntity<APIResponse> handleResourceNotOwnedException(ResourceNotOwnedException ex) {
+        var responseMessage = new APIResponse(HttpStatus.FORBIDDEN, ex.getMessage());
+        return new ResponseEntity<>(responseMessage, HttpStatus.FORBIDDEN);
+    }
 
     @ExceptionHandler(ResourceException.class)
     public ResponseEntity<APIResponse> handleResourceException(ResourceException ex) {
