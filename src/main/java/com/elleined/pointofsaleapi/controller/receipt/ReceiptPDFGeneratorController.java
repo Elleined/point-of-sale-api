@@ -6,12 +6,15 @@ import com.elleined.pointofsaleapi.service.order.OrderService;
 import com.elleined.pointofsaleapi.service.receipt.ReceiptPDFGenerator;
 import com.elleined.pointofsaleapi.service.store.StoreService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.FileNotFoundException;
 import java.math.BigDecimal;
 
 @RestController
@@ -24,14 +27,18 @@ public class ReceiptPDFGeneratorController {
     private final StoreService storeService;
     private final OrderService orderService;
 
-    @GetMapping
-    public void generate(@RequestParam("storeId") int storeId,
-                         @RequestParam("orderId") int orderId,
-                         @RequestParam("cash") BigDecimal cash) throws FileNotFoundException {
+    @GetMapping(produces = MediaType.APPLICATION_PDF_VALUE)
+    public ResponseEntity<byte[]> generate(@RequestParam("storeId") int storeId,
+                                           @RequestParam("orderId") int orderId,
+                                           @RequestParam("cash") BigDecimal cash) {
 
         Store store = storeService.getById(storeId);
         Order order = orderService.getById(orderId);
 
-        receiptPDFGenerator.generate(store, order, cash);
+        byte[] pdfBytes = receiptPDFGenerator.generate(store, order, cash);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        headers.setContentDisposition(ContentDisposition.inline().filename("receipt-" + orderId + ".pdf").build());
+        return ResponseEntity.ok().headers(headers).body(pdfBytes);
     }
 }

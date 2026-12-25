@@ -1,5 +1,6 @@
 package com.elleined.pointofsaleapi.controller.user;
 
+import com.elleined.pointofsaleapi.controller.util.PageableUtil;
 import com.elleined.pointofsaleapi.dto.order.OrderDTO;
 import com.elleined.pointofsaleapi.dto.user.CustomerDTO;
 import com.elleined.pointofsaleapi.mapper.order.OrderMapper;
@@ -11,7 +12,6 @@ import com.elleined.pointofsaleapi.service.store.StoreService;
 import com.elleined.pointofsaleapi.service.user.customer.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
@@ -39,7 +39,7 @@ public class CustomerController {
 
         Customer customer = customerService.getById(customerId);
 
-        Pageable pageable = PageRequest.of(pageNumber - 1, pageSize, direction, sortBy);
+        Pageable pageable = PageableUtil.of(pageNumber, pageSize, direction, sortBy);
         return orderService.getAll(customer, pageable)
                 .map(orderMapper::toDTO);
     }
@@ -52,7 +52,7 @@ public class CustomerController {
                                     @RequestParam(required = false, defaultValue = "ASC", value = "sortDirection") Sort.Direction direction,
                                     @RequestParam(required = false, defaultValue = "id", value = "sortBy") String sortBy) {
 
-        Pageable pageable = PageRequest.of(pageNumber - 1, pageSize, direction, sortBy);
+        Pageable pageable = PageableUtil.of(pageNumber, pageSize, direction, sortBy);
         return customerService.getAll(start, end, pageable)
                 .map(customerMapper::toDTO);
     }
@@ -83,7 +83,7 @@ public class CustomerController {
                                     @RequestParam(required = false, defaultValue = "ASC", value = "sortDirection") Sort.Direction direction,
                                     @RequestParam(required = false, defaultValue = "id", value = "sortBy") String sortBy) {
 
-        Pageable pageable = PageRequest.of(pageNumber - 1, pageSize, direction, sortBy);
+        Pageable pageable = PageableUtil.of(pageNumber, pageSize, direction, sortBy);
         return customerService.getAll(pageable)
                 .map(customerMapper::toDTO);
     }
