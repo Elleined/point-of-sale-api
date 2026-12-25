@@ -10,9 +10,9 @@ import static org.springframework.data.web.config.EnableSpringDataWebSupport.Pag
 @SpringBootApplication
 @EnableTransactionManagement
 @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)
-public class PosApiApplication {
+public class PointOfSaleAPIApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(PosApiApplication.class, args);
+		SpringApplication.run(PointOfSaleAPIApplication.class, args);
 	}
 }

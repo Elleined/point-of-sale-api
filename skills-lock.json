@@ -1,4 +1,12 @@
 {
-  "skills": {},
+  "skills": {
+    "java-typescript-tests": {
+      "commit": "bbd83257ff2822ce0839ed6a8f5d3542cd056873",
+      "computedHash": "8d44b42299c195f242d5d7f00da0bf37f6ebad1e06fa7b36596373fe8ae8d499",
+      "skillPath": "skills/java-typescript-tests/SKILL.md",
+      "source": "Elleined/ai-skills",
+      "sourceType": "github"
+    }
+  },
   "version": 2
 }
