@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.2.0'
+    id 'org.springframework.boot' version '4.2.1'
     id 'io.spring.dependency-management' version '1.1.7'
     id 'net.ltgt.errorprone' version '4.4.0'
 }
@@ -11,12 +11,12 @@ description = 'Point of Sale (POS) API for small businesses'
 
 ext {
     lombokVersion = '1.18.48'
-    mapstructVersion = '1.5.5.Final'
+    mapstructVersion = '1.6.3'
     lombokMapstructBindingVersion = '0.2.0'
-    dataFakerVersion = '2.2.2'
-    itextCoreVersion = '8.0.5'
+    dataFakerVersion = '2.7.0'
+    itextCoreVersion = '8.0.7'
     html2pdfVersion = '5.0.5'
-    jwtVersion = '0.12.6'
+    jwtVersion = '0.13.0'
 }
 
 java {
