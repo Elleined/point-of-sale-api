@@ -4,12 +4,12 @@ A REST API for small-business Point of Sale (POS) operations built with Java 25 
 
 ## Tech Stack
 - **Java:** 25
-- **Framework:** Spring Boot 4.2.0
+- **Framework:** Spring Boot 4.2.1
 - **Build Tool:** Gradle 9.9.4 (Groovy DSL)
 - **Database:** MySQL 8 (Spring Data JPA / HikariCP)
-- **Security:** Spring Security + JWT (`jjwt` 0.12.6)
-- **Mapping & Boilerplate:** MapStruct 1.5.5.Final, Lombok 1.18.48
-- **PDF Generation:** iText Core 8.0.5, html2pdf 5.0.5, Thymeleaf
+- **Security:** Spring Security + JWT (`jjwt` 0.13.0)
+- **Mapping & Boilerplate:** MapStruct 1.6.3, Lombok 1.18.48
+- **PDF Generation:** iText Core 8.0.7, html2pdf 5.0.5, Thymeleaf
 - **Static Analysis:** Error Prone 4.4.0, NullAway 0.14.4
 
 ## Prerequisites
