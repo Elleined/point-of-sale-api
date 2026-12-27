@@ -4,22 +4,20 @@ import com.elleined.pointofsaleapi.model.user.Staff;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.test.util.ReflectionTestUtils;
-
-import java.security.NoSuchAlgorithmException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 class JWTServiceTest {
 
+    private static final String TEST_SECRET = "ZGV2LW9ubHktcG9pbnQtb2Ytc2FsZS1hcGktc2VjcmV0LWtleS1jaGFuZ2UtaW4tcHJvZA==";
+    private static final long TEST_EXPIRATION_MS = 60_000L;
+
     private JWTService jwtService;
 
     @BeforeEach
-    void setUp() throws NoSuchAlgorithmException {
-        jwtService = new JWTService();
-        ReflectionTestUtils.setField(jwtService, "expiration", 60_000L);
-        ReflectionTestUtils.setField(jwtService, "refreshExpiration", 120_000L);
+    void setUp() {
+        jwtService = new JWTService(TEST_SECRET, TEST_EXPIRATION_MS);
     }
 
     @Test
@@ -52,32 +50,32 @@ class JWTServiceTest {
     }
 
     @Test
-    void generateRefreshToken_validEmail_returnsParseableToken() {
-        // Arrange
-        String email = "refresh@store.com";
-        UserDetails userDetails = Staff.builder().email(email).password("hash").build();
-
-        // Act
-        String refreshToken = jwtService.generateRefreshToken(email);
-        String header = "Bearer " + refreshToken;
-
-        // Assert
-        assertThat(jwtService.isTokenValid(header, userDetails)).isTrue();
-    }
-
-    @Test
     void isTokenValid_expiredToken_throwsExpiredJwtException() {
         // Arrange
-        ReflectionTestUtils.setField(jwtService, "expiration", -1_000L);
+        JWTService expiredJwtService = new JWTService(TEST_SECRET, -1_000L);
         String email = "expired@store.com";
-        String token = jwtService.generateToken(email);
+        String token = expiredJwtService.generateToken(email);
         String header = "Bearer " + token;
         UserDetails userDetails = Staff.builder().email(email).password("hash").build();
 
         // Act
-        Throwable thrown = catchThrowable(() -> jwtService.isTokenValid(header, userDetails));
+        Throwable thrown = catchThrowable(() -> expiredJwtService.isTokenValid(header, userDetails));
 
         // Assert
         assertThat(thrown).isNotNull();
+    }
+
+    @Test
+    void getEmail_missingBearerPrefix_throwsIllegalArgumentException() {
+        // Arrange
+        String rawToken = jwtService.generateToken("alice@store.com");
+
+        // Act
+        Throwable thrown = catchThrowable(() -> jwtService.getEmail(rawToken));
+
+        // Assert
+        assertThat(thrown)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Bearer");
     }
 }

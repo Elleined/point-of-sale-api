@@ -1,5 +1,6 @@
 package com.elleined.pointofsaleapi.controller.product;
 
+import com.elleined.pointofsaleapi.controller.util.PageableUtil;
 import com.elleined.pointofsaleapi.dto.product.ProductDTO;
 import com.elleined.pointofsaleapi.mapper.product.ProductMapper;
 import com.elleined.pointofsaleapi.model.product.Category;
@@ -8,7 +9,6 @@ import com.elleined.pointofsaleapi.service.product.ProductService;
 import com.elleined.pointofsaleapi.service.product.category.CategoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
@@ -33,7 +33,7 @@ public class ProductController {
 
         Category category = categoryService.getById(categoryId);
 
-        Pageable pageable = PageRequest.of(pageNumber - 1, pageSize, direction, sortBy);
+        Pageable pageable = PageableUtil.of(pageNumber, pageSize, direction, sortBy);
         return productService.getAll(category, pageable)
                 .map(productMapper::toDTO);
     }

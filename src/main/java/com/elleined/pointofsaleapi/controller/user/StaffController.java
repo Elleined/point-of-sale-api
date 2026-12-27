@@ -1,5 +1,6 @@
 package com.elleined.pointofsaleapi.controller.user;
 
+import com.elleined.pointofsaleapi.controller.util.PageableUtil;
 import com.elleined.pointofsaleapi.dto.order.OrderDTO;
 import com.elleined.pointofsaleapi.dto.user.StaffDTO;
 import com.elleined.pointofsaleapi.mapper.order.OrderMapper;
@@ -9,7 +10,6 @@ import com.elleined.pointofsaleapi.service.order.OrderService;
 import com.elleined.pointofsaleapi.service.user.staff.StaffService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
@@ -33,7 +33,7 @@ public class StaffController {
 
         Staff staff = staffService.getByJWT(jwt);
 
-        Pageable pageable = PageRequest.of(pageNumber - 1, pageSize, direction, sortBy);
+        Pageable pageable = PageableUtil.of(pageNumber, pageSize, direction, sortBy);
         return orderService.getAll(staff, pageable)
                 .map(orderMapper::toDTO);
     }
@@ -45,7 +45,7 @@ public class StaffController {
                                  @RequestParam(required = false, defaultValue = "ASC", value = "sortDirection") Sort.Direction direction,
                                  @RequestParam(required = false, defaultValue = "id", value = "sortBy") String sortBy) {
 
-        Pageable pageable = PageRequest.of(pageNumber - 1, pageSize, direction, sortBy);
+        Pageable pageable = PageableUtil.of(pageNumber, pageSize, direction, sortBy);
 
         if (status == null)
             return staffService.getAll(pageable)

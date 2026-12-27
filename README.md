@@ -34,7 +34,7 @@ A REST API for small-business Point of Sale (POS) operations built with Java 25 
 | `PORT` | `8090` | `8091` | HTTP server port |
 | `LOG_LEVEL` | `DEBUG` | `INFO` | Application log level |
 | `ALLOWED_ORIGINS` | Localhost frontend ports | `https://your-frontend.example.com` | Comma-separated CORS origins (no spaces) |
-| `SPRING_OPENAPI_ENABLED` | `true` | `false` | Enables/disables OpenAPI & Swagger UI |
+| `JWT_SECRET` | Dev fallback key | *(required)* | Base64-encoded HMAC-SHA256 signing secret |
 | `MYSQL_HOST` | `localhost` | `mysql_server` | MySQL hostname |
 | `MYSQL_PORT` | `3306` | `3306` | MySQL port |
 | `MYSQL_DATABASE` | `point_of_sale_api` | `point_of_sale_api` | MySQL database name |
@@ -65,7 +65,7 @@ A REST API for small-business Point of Sale (POS) operations built with Java 25 
 ## Setup & Running in Production Mode (Docker)
 1. Copy the prod env template:
    `cp deployment/prod/.env.example deployment/prod/.env`
-2. Update `deployment/prod/.env` with real values for `ALLOWED_ORIGINS`, `MYSQL_*`, `EXPIRATION`, `REFRESH_TOKEN_EXPIRATION`, `PORT=8091`, `IMAGE_TAG=latest`, `SPRING_OPENAPI_ENABLED=false`, and `UID`/`GID` (`id -u` / `id -g`).
+2. Update `deployment/prod/.env` with real values for `ALLOWED_ORIGINS`, `MYSQL_*`, `JWT_SECRET`, `EXPIRATION`, `REFRESH_TOKEN_EXPIRATION`, `PORT=8091`, `IMAGE_TAG=latest`, and `UID`/`GID` (`id -u` / `id -g`).
 3. Pull and start the stack from `deployment/prod/`:
    ```bash
    docker compose pull
@@ -81,9 +81,6 @@ A REST API for small-business Point of Sale (POS) operations built with Java 25 
 6. Day-2 operations:
    - Stop: `docker compose down`
    - Update: `docker compose pull && docker compose up -d`
-
-## Access API Endpoints Easily
-- Dev Swagger UI: `http://localhost:8090/api/v1/point-of-sale-api/swagger-ui/index.html`
 
 ---
 

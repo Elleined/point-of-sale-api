@@ -65,8 +65,11 @@ public class Order extends PrimaryKeyIdentity {
     }
 
     public BigDecimal getTotal() {
-        return this.getOrderedProducts().stream()
+        if (this.orderedProducts == null) {
+            return BigDecimal.ZERO;
+        }
+        return this.orderedProducts.stream()
                 .map(OrderedProduct::getAmount)
-                .reduce(new BigDecimal(0), BigDecimal::add);
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }

@@ -25,8 +25,7 @@ public class RegisterController {
     public StaffDTO register(@RequestParam("name") String name,
                              @RequestParam("storeId") int storeId,
                              @RequestParam("email") String email,
-                             @RequestParam("password") String password,
-                             @RequestParam(defaultValue = "false", name = "includeRelatedLinks") boolean includeRelatedLinks) {
+                             @RequestParam("password") String password) {
 
         Store store = storeService.getById(storeId);
         Staff staff = staffService.register(name, store, email, password);
