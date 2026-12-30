@@ -5,6 +5,7 @@ import lombok.Data;
 import org.springframework.http.HttpStatus;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Data
 public class APIResponse {
@@ -15,6 +16,6 @@ public class APIResponse {
     public APIResponse(HttpStatus status, String message) {
         this.status = status;
         this.message = message;
-        this.timeStamp = LocalDateTime.now();
+        this.timeStamp = LocalDateTime.now(ZoneId.systemDefault());
     }
 }

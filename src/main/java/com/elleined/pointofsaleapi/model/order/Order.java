@@ -1,7 +1,6 @@
 package com.elleined.pointofsaleapi.model.order;
 
 import com.elleined.pointofsaleapi.model.PrimaryKeyIdentity;
-import com.elleined.pointofsaleapi.model.product.Product;
 import com.elleined.pointofsaleapi.model.user.Customer;
 import com.elleined.pointofsaleapi.model.user.Staff;
 import jakarta.persistence.*;
@@ -50,12 +49,7 @@ public class Order extends PrimaryKeyIdentity {
     private List<OrderedProduct> orderedProducts;
 
     public boolean has(OrderedProduct orderedProduct) {
-        return this.getOrderedProducts().contains(orderedProduct);
-    }
-    public boolean has(Product product) {
-        return this.getOrderedProducts().stream()
-                .map(OrderedProduct::getProduct)
-                .anyMatch(product::equals);
+        return this.orderedProducts != null && this.orderedProducts.contains(orderedProduct);
     }
 
 

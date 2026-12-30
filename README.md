@@ -41,7 +41,6 @@ A REST API for small-business Point of Sale (POS) operations built with Java 25 
 | `MYSQL_USER` | `root` | `your_db_user` | MySQL username |
 | `MYSQL_PASSWORD` | `password` | `your_db_password` | MySQL password |
 | `EXPIRATION` | `86400000` | `86400000` | JWT expiration (ms) |
-| `REFRESH_TOKEN_EXPIRATION` | `604800000` | `604800000` | JWT refresh token expiration (ms) |
 
 ### Docker Compose Variables (Production)
 
@@ -65,7 +64,7 @@ A REST API for small-business Point of Sale (POS) operations built with Java 25 
 ## Setup & Running in Production Mode (Docker)
 1. Copy the prod env template:
    `cp deployment/prod/.env.example deployment/prod/.env`
-2. Update `deployment/prod/.env` with real values for `ALLOWED_ORIGINS`, `MYSQL_*`, `JWT_SECRET`, `EXPIRATION`, `REFRESH_TOKEN_EXPIRATION`, `PORT=8091`, `IMAGE_TAG=latest`, and `UID`/`GID` (`id -u` / `id -g`).
+2. Update `deployment/prod/.env` with real values for `ALLOWED_ORIGINS`, `MYSQL_*`, `JWT_SECRET`, `EXPIRATION`, `PORT=8091`, `IMAGE_TAG=latest`, and `UID`/`GID` (`id -u` / `id -g`).
 3. Pull and start the stack from `deployment/prod/`:
    ```bash
    docker compose pull

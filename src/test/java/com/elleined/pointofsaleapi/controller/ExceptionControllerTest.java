@@ -2,11 +2,8 @@ package com.elleined.pointofsaleapi.controller;
 
 import com.elleined.pointofsaleapi.dto.APIResponse;
 import com.elleined.pointofsaleapi.exception.POSException;
-import com.elleined.pointofsaleapi.exception.order.OrderException;
-import com.elleined.pointofsaleapi.exception.product.ProductException;
 import com.elleined.pointofsaleapi.exception.resource.ResourceNotFoundException;
 import com.elleined.pointofsaleapi.exception.resource.ResourceNotOwnedException;
-import com.elleined.pointofsaleapi.exception.user.UserException;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -53,23 +50,14 @@ class ExceptionControllerTest {
     }
 
     @Test
-    void handleSystemException_posDomainExceptions_returnBadRequest() {
+    void handleSystemException_posException_returnsBadRequest() {
         // Arrange
-        RuntimeException userEx = new UserException("Invalid user");
-        RuntimeException productEx = new ProductException("Invalid product");
-        RuntimeException orderEx = new OrderException("Invalid order");
         RuntimeException posEx = new POSException("POS error");
 
         // Act
-        ResponseEntity<APIResponse> userResponse = exceptionController.handleSystemException(userEx);
-        ResponseEntity<APIResponse> productResponse = exceptionController.handleSystemException(productEx);
-        ResponseEntity<APIResponse> orderResponse = exceptionController.handleSystemException(orderEx);
         ResponseEntity<APIResponse> posResponse = exceptionController.handleSystemException(posEx);
 
         // Assert
-        assertThat(userResponse.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-        assertThat(productResponse.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-        assertThat(orderResponse.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThat(posResponse.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThat(posResponse.getBody()).isNotNull();
         assertThat(posResponse.getBody().getMessage()).isEqualTo("POS error");

@@ -22,7 +22,6 @@ services:
       - MYSQL_PASSWORD=${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
       - JWT_SECRET=${JWT_SECRET:?JWT_SECRET is required}
       - EXPIRATION=${EXPIRATION:?EXPIRATION is required}
-      - REFRESH_TOKEN_EXPIRATION=${REFRESH_TOKEN_EXPIRATION:?REFRESH_TOKEN_EXPIRATION is required}
     ports:
       - "${PORT}:${PORT}"
     networks:

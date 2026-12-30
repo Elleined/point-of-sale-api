@@ -2,11 +2,8 @@ package com.elleined.pointofsaleapi.controller;
 
 import com.elleined.pointofsaleapi.dto.APIResponse;
 import com.elleined.pointofsaleapi.exception.POSException;
-import com.elleined.pointofsaleapi.exception.order.OrderException;
-import com.elleined.pointofsaleapi.exception.product.ProductException;
 import com.elleined.pointofsaleapi.exception.resource.ResourceException;
 import com.elleined.pointofsaleapi.exception.resource.ResourceNotOwnedException;
-import com.elleined.pointofsaleapi.exception.user.UserException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindException;
@@ -15,39 +12,39 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.util.List;
+import java.util.Objects;
 
 @ControllerAdvice
 public class ExceptionController {
 
     @ExceptionHandler(ResourceNotOwnedException.class)
     public ResponseEntity<APIResponse> handleResourceNotOwnedException(ResourceNotOwnedException ex) {
-        var responseMessage = new APIResponse(HttpStatus.FORBIDDEN, ex.getMessage());
-        return new ResponseEntity<>(responseMessage, HttpStatus.FORBIDDEN);
+        return buildResponse(HttpStatus.FORBIDDEN, ex);
     }
 
     @ExceptionHandler(ResourceException.class)
     public ResponseEntity<APIResponse> handleResourceException(ResourceException ex) {
-        var responseMessage = new APIResponse(HttpStatus.NOT_FOUND, ex.getMessage());
-        return new ResponseEntity<>(responseMessage, HttpStatus.NOT_FOUND);
+        return buildResponse(HttpStatus.NOT_FOUND, ex);
     }
 
-    @ExceptionHandler({
-            UserException.class,
-            ProductException.class,
-            OrderException.class,
-            POSException.class,
-    })
+    @ExceptionHandler(POSException.class)
     public ResponseEntity<APIResponse> handleSystemException(RuntimeException ex) {
-        var responseMessage = new APIResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
-        return new ResponseEntity<>(responseMessage, HttpStatus.BAD_REQUEST);
+        return buildResponse(HttpStatus.BAD_REQUEST, ex);
     }
 
     @ExceptionHandler(BindException.class)
     public ResponseEntity<List<APIResponse>> handleBindException(BindException ex) {
         List<APIResponse> errors = ex.getBindingResult().getAllErrors().stream()
                 .map(ObjectError::getDefaultMessage)
-                .map(errorMessage -> new APIResponse(HttpStatus.BAD_REQUEST, errorMessage))
+                .map(errorMessage -> new APIResponse(
+                        HttpStatus.BAD_REQUEST,
+                        Objects.requireNonNullElse(errorMessage, "Validation error")))
                 .toList();
-        return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
+        return ResponseEntity.badRequest().body(errors);
+    }
+
+    private ResponseEntity<APIResponse> buildResponse(HttpStatus status, RuntimeException ex) {
+        String message = Objects.requireNonNullElse(ex.getMessage(), status.getReasonPhrase());
+        return ResponseEntity.status(status).body(new APIResponse(status, message));
     }
 }

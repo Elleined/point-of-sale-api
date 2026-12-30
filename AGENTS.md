@@ -16,9 +16,9 @@
 
 ## Critical Invariants & Security
 - Never commit `.env` or secrets. Use `deployment/dev/.env.example` and `deployment/prod/.env.example`.
-- JWT expiration and refresh token expiration are driven by `EXPIRATION` and `REFRESH_TOKEN_EXPIRATION`.
+- JWT signing key and expiration are driven by `JWT_SECRET` and `EXPIRATION`.
 - Production Docker Compose runs non-root (`UID`/`GID`), `read_only: true`, `cap_drop: [ALL]`, and `no-new-privileges:true`.
 
 ## Testing & Skills
-- Tests run with JUnit Platform (`useJUnitPlatform()`, `failOnNoDiscoveredTests = false` while no `@Test` classes exist).
+- Tests run with JUnit Platform (`useJUnitPlatform()`).
 - Project skills live under `.agents/skills/` and `skills-lock.json`.
