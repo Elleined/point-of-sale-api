@@ -11,7 +11,7 @@ description = 'Point of Sale (POS) API for small businesses'
 
 ext {
     lombokVersion = '1.18.48'
-    mapstructVersion = '1.6.3'
+    mapstructVersion = '1.7.0'
     lombokMapstructBindingVersion = '0.2.0'
     dataFakerVersion = '2.7.0'
     itextCoreVersion = '8.0.7'
