@@ -95,5 +95,4 @@ tasks.named('jar') {
 
 tasks.named('test') {
     useJUnitPlatform()
-    failOnNoDiscoveredTests = false
 }
